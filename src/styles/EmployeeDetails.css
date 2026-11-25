@@ -1,0 +1,10 @@
+.employee-details h1 {
+  font-size: 26px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.employee-details p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
