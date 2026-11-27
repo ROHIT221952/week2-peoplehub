@@ -14,6 +14,19 @@ function Employees() {
   const [totalEmployees, setTotalEmployees] = useState(0);
   const [pageInput, setPageInput] = useState("");
 
+  // Debounced state
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+    }, 500);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [searchTerm]);
+
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
@@ -22,8 +35,10 @@ function Employees() {
         const limit = 10;
         const skip = (currentPage - 1) * limit;
 
-        const data = searchTerm.trim()
-          ? await searchEmployees(searchTerm.trim(), limit, skip)
+        const query = debouncedSearch.trim();
+        console.log("API Call:", query);
+        const data = query
+          ? await searchEmployees(query, limit, skip)
           : await getEmployees(limit, skip);
 
         setEmployees(data.users);
@@ -36,7 +51,7 @@ function Employees() {
     };
 
     fetchEmployees();
-  }, [currentPage, searchTerm]);
+  }, [currentPage, debouncedSearch]);
 
   const limit = 10;
   const totalPages = Math.ceil(totalEmployees / limit);
@@ -101,11 +116,20 @@ function Employees() {
         <div className="employee-list">
           {employees.map((employee) => (
             <div className="employee-card" key={employee.id}>
-              <h3>
-                {employee.firstName} {employee.lastName}
-              </h3>
-              <p>{employee.email}</p>
-              <p>{employee.company.department}</p>
+              <img
+                src={employee.image}
+                alt={`${employee.firstName} ${employee.lastName}`}
+              />
+              <div className="employee-info">
+                <h3>
+                  {employee.firstName} {employee.lastName}
+                </h3>
+
+                <p>{employee.email}</p>
+                <span className="employee-department">
+                  {employee.company.department}
+                </span>
+              </div>
             </div>
           ))}
         </div>

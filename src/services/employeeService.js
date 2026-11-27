@@ -29,4 +29,16 @@ export const searchEmployees = async (query, limit = 10, skip = 0) => {
   return data
 }
 
+// Fetch Single Employee by ID
+export const getEmployeeById = async (id) => {
+  const response = await fetch(`${API_URL}/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch employee details");
+  }
+
+  const data = await response.json();
+  return data;
+};
+
 

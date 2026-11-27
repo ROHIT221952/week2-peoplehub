@@ -1,12 +1,190 @@
-import '../styles/AddEmployee.css';
+import { useState } from "react";
+import "../styles/AddEmployee.css";
 
 function AddEmployee() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    age: "",
+    gender: "",
+    department: "",
+    phone: "",
+    address: "",
+  });
+
+  const [successMessage, setSuccessMessage] = useState("");
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setSuccessMessage("");
+
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    console.log("Form Submitted:", formData);
+
+    setSuccessMessage("Employee added successfully!");
+
+    setFormData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      age: "",
+      gender: "",
+      department: "",
+      phone: "",
+      address: "",
+    });
+  };
+
+  const handleReset = () => {
+    setFormData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      age: "",
+      gender: "",
+      department: "",
+      phone: "",
+      address: "",
+    });
+
+    setSuccessMessage("");
+  };
+
   return (
     <div className="add-employee">
       <h1>Add New Employee</h1>
+      {successMessage && <p className="success-message">{successMessage}</p>}
       <p>Fill in the details to add a new employee.</p>
+
+      <form className="employee-form" onSubmit={handleSubmit}>
+        {/* First Name */}
+        <div className="form-group">
+          <label>First Name:</label>
+          <input
+            type="text"
+            name="firstName"
+            placeholder="Enter first name"
+            value={formData.firstName}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <input
+          type="text"
+          name="lastName"
+          placeholder="Enter last name"
+          value={formData.lastName}
+          onChange={handleChange}
+          required
+        />
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter email address"
+          value={formData.email}
+          onChange={handleChange}
+          required
+        />
+
+        {/* Age */}
+        <div className="form-group">
+          <label>Age:</label>
+          <input
+            type="number"
+            name="age"
+            placeholder="Enter age"
+            value={formData.age}
+            onChange={handleChange}
+            min="18"
+            max="60"
+            required
+          />
+        </div>
+
+        {/* Gender */}
+        <div className="form-group">
+          <label>Gender:</label>
+          <select
+            name="gender"
+            value={formData.gender}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        {/* Department */}
+        <div className="form-group">
+          <label>Department:</label>
+          <select
+            name="department"
+            value={formData.department}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select department</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Human Resources">Human Resources</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+
+        {/* Phone */}
+        <div className="form-group">
+          <label>Phone:</label>
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Enter phone number"
+            value={formData.phone}
+            onChange={handleChange}
+            pattern="[0-9]{10}"
+            title="Please enter a valid 10-digit phone number"
+            required
+          />
+        </div>
+
+        {/* Address */}
+        <div className="form-group">
+          <label>Address:</label>
+          <textarea
+            name="address"
+            placeholder="Enter address"
+            rows="3"
+            value={formData.address}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        {/* Form Actions */}
+        <div className="form-actions">
+          <button type="submit">Add Employee</button>
+          <button type="button" onClick={handleReset}>
+            Reset
+          </button>
+        </div>
+      </form>
     </div>
-  )
+  );
 }
 
-export default AddEmployee
+export default AddEmployee;

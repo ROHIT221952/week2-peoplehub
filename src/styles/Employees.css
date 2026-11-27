@@ -17,7 +17,9 @@
   border-radius: 8px;
   font-size: 14px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .employees input:focus {
@@ -26,29 +28,36 @@
 }
 
 .employee-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
   background: #ffffff;
   padding: 18px 20px;
   margin-top: 16px;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 
 .employee-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
 }
 
 .employee-card h3 {
   color: #1e293b;
   font-size: 17px;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 
 .employee-card p {
   color: #64748b;
   font-size: 14px;
-  margin-bottom: 5px;
+  margin: 0 0 5px;
 }
 
 .pagination {
@@ -136,4 +145,29 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-top: 20px;
+}
+
+/* ==============================
+   Employee Profile Image
+============================== */
+
+.employee-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ==============================
+   Employee Department Badge
+============================== */
+
+.employee-department {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 20px;
 }
