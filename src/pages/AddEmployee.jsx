@@ -80,23 +80,29 @@ function AddEmployee() {
           />
         </div>
 
-        <input
-          type="text"
-          name="lastName"
-          placeholder="Enter last name"
-          value={formData.lastName}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Last Name:</label>
+          <input
+            type="text"
+            name="lastName"
+            placeholder="Enter last name"
+            value={formData.lastName}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter email address"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Email:</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter email address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
         {/* Age */}
         <div className="form-group">
