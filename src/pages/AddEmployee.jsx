@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext, useEffect } from "react";
+import EmployeeContext from "../context/EmployeeContext";
 import "../styles/AddEmployee.css";
 
 function AddEmployee() {
@@ -15,6 +16,12 @@ function AddEmployee() {
 
   const [successMessage, setSuccessMessage] = useState("");
 
+  const { employees, setEmployees } = useContext(EmployeeContext);
+
+  useEffect(() => {
+    console.log("Updated Employees:", employees);
+  }, [employees]);
+
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -29,7 +36,16 @@ function AddEmployee() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
+    const newEmployee = {
+      id: Date.now(),
+      ...formData,
+    };
+
+    setEmployees((prevEmployees) => [...prevEmployees, newEmployee]);
+
     console.log("Form Submitted:", formData);
+    console.log("New Employee:", newEmployee);
+    console.log("All Employees:", employees);
 
     setSuccessMessage("Employee added successfully!");
 

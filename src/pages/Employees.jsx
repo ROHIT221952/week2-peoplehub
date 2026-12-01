@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
+import EmployeeContext from "../context/EmployeeContext";
 import { getEmployees, searchEmployees } from "../services/employeeService";
 
 import "../styles/Employees.css";
 
 function Employees() {
+  const { employees: addedEmployees } = useContext(EmployeeContext);
   const [employees, setEmployees] = useState([]);
+  const allEmployees = [...employees, ...addedEmployees];
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
@@ -110,16 +113,18 @@ function Employees() {
       />
       {loading ? (
         <p>Loading employees...</p>
-      ) : employees.length === 0 ? (
+      ) : allEmployees.length === 0 ? (
         <p>No employees found.</p>
       ) : (
         <div className="employee-list">
-          {employees.map((employee) => (
+          {allEmployees.map((employee) => (
             <div className="employee-card" key={employee.id}>
-              <img
-                src={employee.image}
-                alt={`${employee.firstName} ${employee.lastName}`}
-              />
+              {employee.image && (
+                <img
+                  src={employee.image}
+                  alt={`${employee.firstName} ${employee.lastName}`}
+                />
+              )}
               <div className="employee-info">
                 <h3>
                   {employee.firstName} {employee.lastName}
@@ -127,7 +132,7 @@ function Employees() {
 
                 <p>{employee.email}</p>
                 <span className="employee-department">
-                  {employee.company.department}
+                  {employee.company?.department || employee.department}
                 </span>
               </div>
             </div>
