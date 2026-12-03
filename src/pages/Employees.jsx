@@ -44,7 +44,9 @@ function Employees() {
           ? await searchEmployees(query, limit, skip)
           : await getEmployees(limit, skip);
 
+        console.log("API Response:", data);
         setEmployees(data.users);
+        console.log("emp:",employees);
         setTotalEmployees(data.total);
       } catch (error) {
         setError(error.message);
