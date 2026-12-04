@@ -1,13 +1,13 @@
 import { useEffect, useState, useContext } from "react";
 import EmployeeContext from "../context/EmployeeContext";
 import { getEmployees, searchEmployees } from "../services/employeeService";
+import EmployeeList from "../components/EmployeeList";
 
 import "../styles/Employees.css";
 
 function Employees() {
   const { employees: addedEmployees } = useContext(EmployeeContext);
   const [employees, setEmployees] = useState([]);
-  const allEmployees = [...employees, ...addedEmployees];
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
@@ -39,14 +39,10 @@ function Employees() {
         const skip = (currentPage - 1) * limit;
 
         const query = debouncedSearch.trim();
-        console.log("API Call:", query);
         const data = query
           ? await searchEmployees(query, limit, skip)
           : await getEmployees(limit, skip);
-
-        console.log("API Response:", data);
         setEmployees(data.users);
-        console.log("emp:",employees);
         setTotalEmployees(data.total);
       } catch (error) {
         setError(error.message);
@@ -115,31 +111,10 @@ function Employees() {
       />
       {loading ? (
         <p>Loading employees...</p>
-      ) : allEmployees.length === 0 ? (
+      ) : employees.length === 0 && addedEmployees.length === 0 ? (
         <p>No employees found.</p>
       ) : (
-        <div className="employee-list">
-          {allEmployees.map((employee) => (
-            <div className="employee-card" key={employee.id}>
-              {employee.image && (
-                <img
-                  src={employee.image}
-                  alt={`${employee.firstName} ${employee.lastName}`}
-                />
-              )}
-              <div className="employee-info">
-                <h3>
-                  {employee.firstName} {employee.lastName}
-                </h3>
-
-                <p>{employee.email}</p>
-                <span className="employee-department">
-                  {employee.company?.department || employee.department}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <EmployeeList employees={employees} addedEmployees={addedEmployees} />
       )}
 
       <br />
