@@ -34,3 +34,39 @@
   color: white;
   font-weight: 600;
 }
+
+/* Mobile Sidebar Toggle */
+.menu-button {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    min-height: 100vh;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+
+/* Tablet Sidebar Layout */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+    padding: 20px 12px;
+  }
+
+  .sidebar h2 {
+    font-size: 20px;
+  }
+}

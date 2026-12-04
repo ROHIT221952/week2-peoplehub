@@ -171,3 +171,63 @@
   font-weight: 500;
   border-radius: 20px;
 }
+
+/* Employee List Responsive Layout */
+
+/* Employee List Responsive Layout */
+
+@media (max-width: 768px) {
+  .employees .employee-list {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .employee-info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .employee-card p {
+    overflow-wrap: anywhere;
+  }
+
+  /* Mobile Search Bar Layout */
+
+  .employees > input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Tablet Employee Card Layout */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .employees .employee-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .employee-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .employee-card img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .employee-card h3 {
+    font-size: 15px;
+  }
+
+  .employee-card p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}

@@ -17,3 +17,42 @@
   color: #64748b;
   font-size: 14px;
 }
+
+/* Mobile Header and Hamburger Button */
+.menu-button {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .header h2 {
+    font-size: 17px;
+  }
+
+  .header span {
+    font-size: 12px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+}
+
+/* Tablet Header Layout */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    padding: 0 20px;
+  }
+
+  .header h2 {
+    font-size: 18px;
+  }
+}
