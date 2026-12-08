@@ -1,5 +1,8 @@
 import { useState, useContext, useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
+
 import EmployeeContext from "../context/EmployeeContext";
+import { createEmployee } from "../services/employeeService";
 import "../styles/AddEmployee.css";
 
 function AddEmployee() {
@@ -16,7 +19,14 @@ function AddEmployee() {
 
   const [successMessage, setSuccessMessage] = useState("");
 
+  // NEW: Store API error message
+  const [errorMessage, setErrorMessage] = useState("");
+
   const { employees, setEmployees } = useContext(EmployeeContext);
+
+  const mutation = useMutation({
+    mutationFn: createEmployee,
+  });
 
   useEffect(() => {
     console.log("Updated Employees:", employees);
@@ -27,38 +37,54 @@ function AddEmployee() {
 
     setSuccessMessage("");
 
+    // NEW: Clear previous API error
+    setErrorMessage("");
+
     setFormData((prevData) => ({
       ...prevData,
       [name]: value,
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const newEmployee = {
-      id: Date.now(),
       ...formData,
+      age: Number(formData.age),
     };
 
-    setEmployees((prevEmployees) => [...prevEmployees, newEmployee]);
+    try {
+      // NEW: Execute API POST request
+      const createdEmployee = await mutation.mutateAsync(newEmployee);
 
-    console.log("Form Submitted:", formData);
-    console.log("New Employee:", newEmployee);
-    console.log("All Employees:", employees);
+      // UPDATED: Add employee to Context after API success
+      setEmployees((prevEmployees) => [
+        ...prevEmployees,
+        {
+          ...newEmployee,
+          id: createdEmployee.id,
+        },
+      ]);
 
-    setSuccessMessage("Employee added successfully!");
+      setSuccessMessage("Employee added successfully!");
 
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      age: "",
-      gender: "",
-      department: "",
-      phone: "",
-      address: "",
-    });
+      // Existing form reset logic
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        age: "",
+        gender: "",
+        department: "",
+        phone: "",
+        address: "",
+      });
+    } catch (error) {
+      // UPDATED: Display API error in UI
+      console.error("Employee creation failed:", error);
+      setErrorMessage(error.message);
+    }
   };
 
   const handleReset = () => {
@@ -78,11 +104,17 @@ function AddEmployee() {
 
   return (
     <div className="add-employee">
+
       <h1>Add New Employee</h1>
       {successMessage && <p className="success-message">{successMessage}</p>}
+
+      {/* NEW: Display API error */}
+      {errorMessage && <p className="error-message">{errorMessage}</p>}
+
       <p>Fill in the details to add a new employee.</p>
 
       <form className="employee-form" onSubmit={handleSubmit}>
+      
         {/* First Name */}
         <div className="form-group">
           <label>First Name:</label>
@@ -199,7 +231,10 @@ function AddEmployee() {
 
         {/* Form Actions */}
         <div className="form-actions">
-          <button type="submit">Add Employee</button>
+          {/* UPDATED: Disable button while API request is pending */}
+          <button type="submit" disabled={mutation.isPending}>
+            {mutation.isPending ? "Adding..." : "Add Employee"}
+          </button>
           <button type="button" onClick={handleReset}>
             Reset
           </button>

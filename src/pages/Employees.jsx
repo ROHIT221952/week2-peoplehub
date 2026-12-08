@@ -1,4 +1,6 @@
 import { useEffect, useState, useContext } from "react";
+import { useQuery } from "@tanstack/react-query";
+
 import EmployeeContext from "../context/EmployeeContext";
 import { getEmployees, searchEmployees } from "../services/employeeService";
 import EmployeeList from "../components/EmployeeList";
@@ -7,14 +9,16 @@ import "../styles/Employees.css";
 
 function Employees() {
   const { employees: addedEmployees } = useContext(EmployeeContext);
-  const [employees, setEmployees] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+
+  // Apply TanStack Query, no need to manage state, useQuery apply
+  // const [employees, setEmployees] = useState([]);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
 
   // Pagination states
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalEmployees, setTotalEmployees] = useState(0);
+  // const [totalEmployees, setTotalEmployees] = useState(0);
   const [pageInput, setPageInput] = useState("");
 
   // Debounced state
@@ -30,31 +34,53 @@ function Employees() {
     };
   }, [searchTerm]);
 
-  useEffect(() => {
-    const fetchEmployees = async () => {
-      try {
-        setLoading(true);
-        setError("");
-        const limit = 10;
-        const skip = (currentPage - 1) * limit;
+  // No need useEffect state, Apply TanStack Query
+  // useEffect(() => {
+  //   const fetchEmployees = async () => {
+  //     try {
+  //       setLoading(true);
+  //       setError("");
+  //       const limit = 10;
+  //       const skip = (currentPage - 1) * limit;
 
-        const query = debouncedSearch.trim();
-        const data = query
-          ? await searchEmployees(query, limit, skip)
-          : await getEmployees(limit, skip);
-        setEmployees(data.users);
-        setTotalEmployees(data.total);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
-    };
+  //       const query = debouncedSearch.trim();
+  //       const data = query
+  //         ? await searchEmployees(query, limit, skip)
+  //         : await getEmployees(limit, skip);
+  //       setEmployees(data.users);
+  //       setTotalEmployees(data.total);
+  //     } catch (error) {
+  //       setError(error.message);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    fetchEmployees();
-  }, [currentPage, debouncedSearch]);
+  //   fetchEmployees();
+  // }, [currentPage, debouncedSearch]);
 
+  // TanStack Query
   const limit = 10;
+  const skip = (currentPage - 1) * limit;
+
+  const { data, isPending, error } = useQuery({
+    queryKey: ["employees", currentPage, debouncedSearch],
+
+    queryFn: () => {
+      const query = debouncedSearch.trim();
+
+      return query
+        ? searchEmployees(query, limit, skip)
+        : getEmployees(limit, skip);
+    },
+    staleTime: 30000,
+  });
+
+
+  const employees = data?.users ?? [];
+  const totalEmployees = data?.total ?? 0;
+
+  // const limit = 10;
   const totalPages = Math.ceil(totalEmployees / limit);
 
   const pageNumbers = [];
@@ -92,7 +118,7 @@ function Employees() {
   };
 
   if (error) {
-    return <p>Error: {error}</p>;
+    return <p>Error: {error.message}</p>;
   }
 
   return (
@@ -109,7 +135,7 @@ function Employees() {
           setCurrentPage(1);
         }}
       />
-      {loading ? (
+      {isPending ? (
         <p>Loading employees...</p>
       ) : employees.length === 0 && addedEmployees.length === 0 ? (
         <p>No employees found.</p>
